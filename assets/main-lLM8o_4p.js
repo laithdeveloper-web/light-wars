@@ -1,0 +1,1 @@
+import{t as e}from"./entity-BcMV6FnQ.js";var t=({root:t})=>{let n=new e(`key-light`);return n.addComponent(`light`,{type:`directional`,intensity:1.5}),n.setEulerAngles(45,30,0),t.addChild(n),{}};export{t as createScene};

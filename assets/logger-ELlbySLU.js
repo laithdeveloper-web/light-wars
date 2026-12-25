@@ -1,0 +1,1 @@
+function e(e){let t=`[${e}]`;return{debug:(e,...t)=>{},info:(e,...n)=>{console.info(t,e,...n)},warn:(e,...n)=>{console.warn(t,e,...n)},error:(e,...n)=>{console.error(t,e,...n)}}}export{e as t};

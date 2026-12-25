@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data: blob:; font-src &#39;self&#39; data:; media-src &#39;self&#39; blob: mediastream:; connect-src &#39;self&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070f" />
+    <meta name="description" content="Browser-based AR multiplayer laser tag." />
+    <!-- Links from mails carry a code in the address, which is nobody else's business. -->
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>Light Wars Web AR</title>
+    <script type="module" crossorigin src="./assets/index-Cq2TSZnR.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/logger-ELlbySLU.js">
+    <link rel="modulepreload" crossorigin href="./assets/powerUps-DnpDfZ4h.js">
+    <link rel="modulepreload" crossorigin href="./assets/weaponSpecs--6fU3OvF.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-DIdU2zpp.js">
+    <link rel="modulepreload" crossorigin href="./assets/difficulty-BPCqpOR7.js">
+    <link rel="modulepreload" crossorigin href="./assets/aimCodec-BT3LbiHB.js">
+    <link rel="modulepreload" crossorigin href="./assets/enemySpecs-DRQOquJl.js">
+    <link rel="modulepreload" crossorigin href="./assets/WaveDirector-BCIqbFf5.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Pa_0n1xp.css">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/Game-C9nhU3gA.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/entity-BcMV6FnQ.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/torus-geometry-DurOvTTE.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/StateMachine-H7g5V6dd.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/Random-Df-oXkhh.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/main-lLM8o_4p.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/menu-DtlA2j1t.js">
+    <link rel="modulepreload" crossorigin fetchpriority="low" href="./assets/weaponLooks-C5O607nl.js">
+  </head>
+  <body>
+    <!-- Behind the transparent canvas. Muted and inline, or iOS refuses to play it in the page. -->
+    <video id="camera-feed" muted playsinline></video>
+    <canvas id="game-canvas"></canvas>
+    <!-- All DOM UI lives in this one element so it can become the WebXR dom-overlay root. -->
+    <div id="ui-root"></div>
+  </body>
+</html>

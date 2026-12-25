@@ -1,0 +1,1 @@
+var e=class{state;constructor(e){this.state=e|0}next(){this.state=this.state+0x6d2b79f5|0;let e=Math.imul(this.state^this.state>>>15,1|this.state);return(((e=e+Math.imul(e^e>>>7,61|e)^e)^e>>>14)>>>0)/4294967296}between(e,t){return e+this.next()*(t-e)}index(e){return Math.floor(this.next()*e)}};export{e as t};
