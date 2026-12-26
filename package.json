@@ -1,0 +1,11 @@
+{
+  "name": "light-wars",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "SITE=. node server/main.js"
+  }
+}

@@ -1,0 +1,22 @@
+# Everything Render needs to run the game and its room server as one free service.
+services:
+  - type: web
+    name: light-wars
+    runtime: node
+    plan: free
+    buildCommand: node --version
+    startCommand: node server/main.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: '22'
+      - key: NODE_ENV
+        value: production
+      - key: SITE
+        value: .
+      # Render sits behind Cloudflare, which always sets this itself.
+      - key: ADDRESS_HEADER
+        value: cf-connecting-ip
+      # Friends in one house share an address.
+      - key: MAX_PER_ADDRESS
+        value: '64'
