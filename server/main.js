@@ -611,7 +611,7 @@ var WEAPON_SPECS = {
 	[WeaponId.PlasmaRifle]: {
 		id: WeaponId.PlasmaRifle,
 		name: "Marksman Rifle",
-		description: "7.62 mm. Heavy, exact shots over a long distance. Make each one count.",
+		description: "7.62 mm, bolt action. Heavy, exact shots over a long distance. Make each one count.",
 		rarity: "RARE",
 		damage: 28,
 		fireRate: 1.5,
@@ -647,7 +647,7 @@ var WEAPON_SPECS = {
 	[WeaponId.BurstLaser]: {
 		id: WeaponId.BurstLaser,
 		name: "Assault Rifle",
-		description: "5.56 mm. Three quick shots with each tap. Best from afar.",
+		description: "7.62 mm. Three quick shots with each tap. Best from afar.",
 		rarity: "RARE",
 		damage: 9,
 		fireRate: 2,
@@ -1164,6 +1164,7 @@ var TYPES = {
 	".txt": "text/plain; charset=utf-8",
 	".svg": "image/svg+xml",
 	".mp3": "audio/mpeg",
+	".webp": "image/webp",
 	".wasm": "application/wasm",
 	".woff2": "font/woff2"
 };

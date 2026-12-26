@@ -303,3 +303,17 @@ of others is listed in licenses-vision.txt. The game does not let them send anyt
 From OpenGameArt and Freesound (through FSD50K), given to the public domain by
 their authors under CC0 1.0. Collected in the package game-sound-effects.
 https://creativecommons.org/publicdomain/zero/1.0/
+
+== Guns ==
+
+"Submachine Gun (Scorpion-inspired)" by Kutejnikov, https://opengameart.org,
+used under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Changed for this game: parts joined and textures packed again.
+
+Given to the public domain by their authors under CC0 1.0,
+https://creativecommons.org/publicdomain/zero/1.0/
+
+"Service Pistol" and "Bolt Action Rifle 7.62" by Mateusz Sadek, Poly Haven
+"AKM" by LonesomeDucky, OpenGameArt
+"Shotgun" by MikeMoon, OpenGameArt
+"Studio Small 08", "Lacquered Cherry Wood" and "Blue Metal Plate", Poly Haven
