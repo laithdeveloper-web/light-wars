@@ -5061,7 +5061,7 @@ var VERSUS_MODE_SPECS = {
 		duration: 300
 	}
 };
-var VENUES = ["ARENA", "FACE_TO_FACE"];
+var VENUES = ["FACE_TO_FACE", "ARENA"];
 var VERSUS = {
 	maxPlayers: 8,
 	minPlayers: 2,
