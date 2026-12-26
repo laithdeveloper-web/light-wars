@@ -297,3 +297,9 @@ of others is listed in licenses-vision.txt. The game does not let them send anyt
       defend, and hold each Contributor harmless for any liability
       incurred by, or claims asserted against, such Contributor by reason
       of your accepting any such warranty or additional liability.
+
+== Recordings of guns ==
+
+From OpenGameArt and Freesound (through FSD50K), given to the public domain by
+their authors under CC0 1.0. Collected in the package game-sound-effects.
+https://creativecommons.org/publicdomain/zero/1.0/

@@ -549,6 +549,10 @@ var PowerUpSlot = class {
 	}
 };
 // src/shared/weapons/weaponSpecs.ts
+/**
+* Stored with players and matches, so an id stays when its weapon changes. These are from the time when all weapons
+* were lasers.
+*/
 var WeaponId = {
 	PulseBlaster: "PULSE_BLASTER",
 	RapidLaser: "RAPID_LASER",
@@ -558,16 +562,9 @@ var WeaponId = {
 };
 var WEAPON_IDS = Object.values(WeaponId);
 var PROJECTILE_SPECS = {
-	beam: { speed: void 0 },
-	plasma: {
-		speed: 16,
-		splash: {
-			radius: .8,
-			share: .4
-		}
-	},
-	shell: {
-		speed: 24,
+	bullet: { speed: void 0 },
+	slug: {
+		speed: 45,
 		splash: {
 			radius: 1.4,
 			share: .5
@@ -577,8 +574,8 @@ var PROJECTILE_SPECS = {
 var WEAPON_SPECS = {
 	[WeaponId.PulseBlaster]: {
 		id: WeaponId.PulseBlaster,
-		name: "Pulse Blaster",
-		description: "Reliable at any range. One tap, one shot.",
+		name: "Service Pistol",
+		description: "9 mm. Reliable at any range. One tap, one shot.",
 		rarity: "COMMON",
 		damage: 12,
 		fireRate: 5,
@@ -589,14 +586,14 @@ var WEAPON_SPECS = {
 		accuracy: .95,
 		recoil: .5,
 		recoilRecovery: 1.5,
-		projectileType: "beam",
+		projectileType: "bullet",
 		fire: { mode: "single" },
 		reload: { mode: "swap" }
 	},
 	[WeaponId.RapidLaser]: {
 		id: WeaponId.RapidLaser,
-		name: "Rapid Laser",
-		description: "Hold to keep firing. Recharges when you pause, but needs a full charge once empty.",
+		name: "Submachine Gun",
+		description: "9 mm. Hold to keep firing. It scatters, so stay close to your target.",
 		rarity: "UNCOMMON",
 		damage: 5,
 		fireRate: 12,
@@ -607,56 +604,50 @@ var WEAPON_SPECS = {
 		accuracy: .88,
 		recoil: .14,
 		recoilRecovery: 2.5,
-		projectileType: "beam",
+		projectileType: "bullet",
 		fire: { mode: "auto" },
-		reload: {
-			mode: "recharge",
-			delay: 1.2
-		}
+		reload: { mode: "swap" }
 	},
 	[WeaponId.PlasmaRifle]: {
 		id: WeaponId.PlasmaRifle,
-		name: "Plasma Rifle",
-		description: "Its bolts take time to arrive, so aim ahead of moving targets. They splash on impact.",
+		name: "Marksman Rifle",
+		description: "7.62 mm. Heavy, exact shots over a long distance. Make each one count.",
 		rarity: "RARE",
 		damage: 28,
-		fireRate: 1.8,
-		magazineSize: 60,
-		energyCost: 10,
-		reloadTime: 1.8,
-		range: 25,
-		accuracy: .97,
-		recoil: .7,
+		fireRate: 1.5,
+		magazineSize: 8,
+		energyCost: 1,
+		reloadTime: 2,
+		range: 40,
+		accuracy: .99,
+		recoil: .9,
 		recoilRecovery: 1.6,
-		projectileType: "plasma",
+		projectileType: "bullet",
 		fire: { mode: "single" },
 		reload: { mode: "swap" }
 	},
 	[WeaponId.HeavyCannon]: {
 		id: WeaponId.HeavyCannon,
-		name: "Heavy Cannon",
-		description: "Charges for a moment, then hits a whole group. Loads shell by shell.",
+		name: "Pump Shotgun",
+		description: "12 gauge. Its explosive slugs harm a whole group. Loads shell by shell.",
 		rarity: "EPIC",
 		damage: 70,
 		fireRate: .8,
-		magazineSize: 100,
-		energyCost: 25,
+		magazineSize: 4,
+		energyCost: 1,
 		reloadTime: 2.8,
 		range: 22,
 		accuracy: .92,
 		recoil: 1.6,
 		recoilRecovery: 1.4,
-		projectileType: "shell",
-		fire: {
-			mode: "charge",
-			seconds: .4
-		},
+		projectileType: "slug",
+		fire: { mode: "single" },
 		reload: { mode: "rounds" }
 	},
 	[WeaponId.BurstLaser]: {
 		id: WeaponId.BurstLaser,
-		name: "Burst Laser",
-		description: "Three precise shots with each tap. Best from afar.",
+		name: "Assault Rifle",
+		description: "5.56 mm. Three quick shots with each tap. Best from afar.",
 		rarity: "RARE",
 		damage: 9,
 		fireRate: 2,
@@ -667,7 +658,7 @@ var WEAPON_SPECS = {
 		accuracy: .98,
 		recoil: .3,
 		recoilRecovery: 1.8,
-		projectileType: "beam",
+		projectileType: "bullet",
 		fire: {
 			mode: "burst",
 			shots: 3,
@@ -1172,6 +1163,7 @@ var TYPES = {
 	".css": "text/css; charset=utf-8",
 	".txt": "text/plain; charset=utf-8",
 	".svg": "image/svg+xml",
+	".mp3": "audio/mpeg",
 	".wasm": "application/wasm",
 	".woff2": "font/woff2"
 };
@@ -5887,14 +5879,10 @@ function createFireControl(spec) {
 		case "single": return new SingleFire();
 		case "auto": return new AutoFire();
 		case "burst": return new BurstFire(spec.shots, spec.interval);
-		case "charge": return new ChargeFire(spec.seconds);
 	}
 }
 var SingleFire = class {
 	memory = 0;
-	get charge() {
-		return 0;
-	}
 	press() {
 		this.memory = TAP_MEMORY;
 	}
@@ -5909,7 +5897,6 @@ var SingleFire = class {
 	}
 	begin() {
 		this.memory = 0;
-		return true;
 	}
 };
 var AutoFire = class extends SingleFire {
@@ -5954,34 +5941,7 @@ var BurstFire = class extends SingleFire {
 	begin() {
 		this.remaining = this.shots - 1;
 		this.untilNext = this.interval;
-		return super.begin();
-	}
-};
-var ChargeFire = class extends SingleFire {
-	seconds;
-	remaining = 0;
-	constructor(seconds) {
-		super();
-		this.seconds = seconds;
-	}
-	get charge() {
-		return this.remaining > 0 ? 1 - this.remaining / this.seconds : 0;
-	}
-	cancel() {
-		super.cancel();
-		this.remaining = 0;
-	}
-	update(step) {
-		if (this.remaining === 0) return super.update(step);
-		this.remaining -= step;
-		if (this.remaining > 1e-9) return void 0;
-		this.remaining = 0;
-		return "shot";
-	}
-	begin() {
 		super.begin();
-		this.remaining = this.seconds;
-		return false;
 	}
 };
 // src/shared/weapons/Magazine.ts
@@ -5989,7 +5949,6 @@ function createMagazine(spec) {
 	switch (spec.reload.mode) {
 		case "swap": return new SwapMagazine(spec);
 		case "rounds": return new RoundsMagazine(spec);
-		case "recharge": return new RoundsMagazine(spec, spec.reload.delay);
 	}
 }
 var SwapMagazine = class {
@@ -6030,23 +5989,19 @@ var SwapMagazine = class {
 	}
 };
 var RoundsMagazine = class {
-	delay;
 	shots;
 	reloading = false;
 	capacity;
 	secondsPerShot;
 	untilNext = 0;
 	startedWith = 0;
-	idle = 0;
-	/** @param delay Seconds without firing after which it reloads by itself. */
-	constructor(spec, delay) {
-		this.delay = delay;
+	constructor(spec) {
 		this.capacity = magazineShots(spec);
 		this.secondsPerShot = spec.reloadTime / this.capacity;
 		this.shots = this.capacity;
 	}
 	get locked() {
-		return this.reloading && this.delay !== void 0 && this.startedWith === 0;
+		return false;
 	}
 	get progress() {
 		if (!this.reloading) return 0;
@@ -6055,7 +6010,6 @@ var RoundsMagazine = class {
 	take() {
 		this.shots--;
 		this.reloading = false;
-		this.idle = 0;
 	}
 	set(shots) {
 		this.shots = Math.max(0, Math.min(this.capacity, shots));
@@ -6069,11 +6023,7 @@ var RoundsMagazine = class {
 		return true;
 	}
 	update(step) {
-		if (!this.reloading) {
-			this.idle += step;
-			if (this.delay !== void 0 && this.idle >= this.delay) this.startReload();
-			return false;
-		}
+		if (!this.reloading) return false;
 		this.untilNext -= step;
 		let loaded = false;
 		while (this.untilNext <= 1e-9 && this.shots < this.capacity) {
@@ -6122,12 +6072,12 @@ var MAX_BASE_SPREAD = 4;
 /** Degrees that recoil can add at most. */
 var MAX_RECOIL_SPREAD = 2;
 function createWeapon({ weapon, upgrades = {} }) {
-	return new EnergyWeapon(applyUpgrades(WEAPON_SPECS[weapon], upgrades));
+	return new Firearm(applyUpgrades(WEAPON_SPECS[weapon], upgrades));
 }
 /** Sums of steps are not exact. */
 var ROUNDING = 1e-9;
 /** Puts a weapon together from the parts that its spec asks for. */
-var EnergyWeapon = class {
+var Firearm = class {
 	spec;
 	capacity;
 	trigger;
@@ -6153,9 +6103,6 @@ var EnergyWeapon = class {
 	}
 	get reloadProgress() {
 		return this.magazine.progress;
-	}
-	get charge() {
-		return this.trigger.charge;
 	}
 	get spread() {
 		return (1 - this.spec.accuracy) * MAX_BASE_SPREAD + this.recoilSpread;
@@ -6200,7 +6147,7 @@ var EnergyWeapon = class {
 		}
 		if (request === "pull") {
 			this.cooldown += 1 / (this.spec.fireRate * (boost?.fireRate ?? 1));
-			if (!this.trigger.begin()) return "charging";
+			this.trigger.begin();
 		}
 		if (!boost?.freeShots) this.magazine.take();
 		this.pendingRecoil = this.spec.recoil;
@@ -7511,7 +7458,7 @@ var RoomServer = class {
 		this.barred.set(accountId, this.now + ACCOUNT_PAUSE);
 	}
 	welcome(connection, { version, callsign, weapon, resume }) {
-		if (version !== 7) {
+		if (version !== 8) {
 			connection.send({
 				type: "error",
 				code: "outdated"

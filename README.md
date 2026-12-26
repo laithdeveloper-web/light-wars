@@ -1,6 +1,6 @@
 # Light Wars Web AR
 
-A laser-tag game for the browser of a phone.
+An AR shooting game for the browser of a phone, with realistic guns. Play it where nobody can mistake them for real ones.
 
 - **Play alone:** <https://laithdeveloper-web.github.io/light-wars/>
 - **Play with friends:** needs the room server, which also offers the game itself.
